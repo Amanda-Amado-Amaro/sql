@@ -1,0 +1,220 @@
+SELECT *
+FROM Alunos 
+INNER JOIN  Notas ON Alunos.IdAluno = Notas.IdAluno ;
+
+
+SELECT COUNT(*)
+FROM Notas  GROUP BY Disciplina 
+
+SELECT*
+FROM Notas WHERE  Nota >= 7;
+
+SELECT*
+FROM Notas WHERE  Nota = 0;
+
+
+SELECT Titulo
+FROM Filmes
+WHERE Genero ='Ação';
+
+
+
+SELECT Filmes.Titulo,Sessoes.Data,Sessoes.Hora
+FROM Filmes 
+INNER JOIN   Sessoes  ON Filmes.IdFilme = Sessoes.IdFilme 
+WHERE Sessoes.Data >= '2020-01-01';
+
+
+SELECT COUNT(*)
+FROM Sessoes  GROUP BY IdFilme 
+
+
+SELECT Filmes.Titulo,Sessoes.Data,Sessoes.Hora
+FROM Filmes 
+INNER JOIN  Sessoes ON Filmes.IdFilme = Sessoes.IdFilme ;
+
+
+CREATE TABLE Pacientes1(
+IdPaciente INT IDENTITY(1,1) NOT NULL,
+Nome VARCHAR(255),
+DataNascimento DATETIME2
+);
+
+CREATE TABLE Consulta1(
+IdConsulta INT IDENTITY(1,1) NOT NULL,
+IdPaciente INT NOT NULL,
+Medico VARCHAR(255),
+DataConsulta DATETIME2
+);
+
+INSERT INTO Pacientes1 (Nome, DataNascimento) VALUES
+('Enzo','2021-02-14'),
+('Yasmin','2023-05-21'),
+('Gael','2020-08-10'),
+('Helena','2022-09-03'),
+('Theo','2021-11-27'),
+('Isadora','2023-01-15'),
+('Benício','2020-04-19'),
+('Manuela','2022-12-08'),
+('Ana','2021-06-01'),
+('Valentina','2023-03-11');
+
+INSERT INTO Consulta1 (IdPaciente, Medico, DataConsulta) VALUES
+(1,'Cleber','2026-02-14'),
+(2,'Geraldo','2026-05-21'),
+(3,'Geraldo','2026-08-10'),
+(4,'Marcelo','2026-09-03'),
+(5,'Geraldo','2026-11-27'),
+(6,'Isadora','2026-01-15'),
+(7,'Cleber','2026-04-19'),
+(8,'Marcelo','2026-12-08'),
+(9,'Isadora','2026-06-01'),
+(10,'Cleber','2026-03-11');
+SELECT *
+FROM Pacientes1 
+SELECT *
+FROM Consulta1 
+
+
+
+SELECT Pacientes1.Nome,Consulta1.IdPaciente,Pacientes1.IdPaciente
+FROM Pacientes1 
+INNER JOIN  Consulta1 ON Consulta1.IdPaciente = Pacientes1.IdPaciente 
+WHERE Consulta1.Medico >= 'Geraldo' ;
+
+SELECT  MAX(DataNascimento)
+FROM Pacientes1;
+
+SELECT Pacientes1.Nome
+FROM Pacientes1 
+LEFT JOIN Consulta1  ON Pacientes1.IdPaciente = Consulta1.IdPaciente
+WHERE Consulta1.IdPaciente IS NULL;
+
+
+
+CREATE TABLE Albuns(
+IdAlbum int IDENTITY(1,1) NOT NULL,
+Nome varchar(255) NULL,
+Artista varchar(255) NULL,
+AnoLancamento datetime2 (7) NULL,
+)
+
+CREATE TABLE Musicas1(
+ IdMusica INT IDENTITY(1,1) NOT NULL,
+IdAlbum INT ,
+Titulo varchar(255) NULL,
+DuracaoSegundos INT,
+)
+ 
+
+INSERT INTO Albuns (Nome, Artista, AnoLancamento) VALUES
+('Back in Black','AC/DC','1980-01-01'),
+('Highway to Hell','AC/DC','1979-01-01'),
+('The Razors Edge','AC/DC','1990-01-01'),
+('Nevermind','Nirvana','1991-01-01'),
+('Abbey Road','The Beatles','1969-01-01'),
+('Thriller','Michael Jackson','1982-01-01');
+
+INSERT INTO Musicas1 (IdAlbum, Titulo, DuracaoSegundos) VALUES
+(1,'Back in Black',255),
+(1,'Hells Bells',312),
+(2,'Highway to Hell',208),
+(2,'Touch Too Much',266),
+(3,'Thunderstruck',292),
+(3,'Moneytalks',230),
+(4,'Smells Like Teen Spirit',301),
+(4,'Come as You Are',219),
+(5,'Come Together',259),
+(5,'Something',182),
+(6,'Billie Jean',294),
+(6,'Beat It',258);
+
+
+SELECT Musicas1.Titulo, Albuns.Nome
+FROM Musicas1 
+INNER JOIN Albuns  ON Musicas1.IdAlbum = Albuns.IdAlbum
+WHERE Albuns.Nome = 'Nevermind';
+
+
+SELECT COUNT(*)
+FROM Musicas1 
+INNER JOIN Albuns  ON Musicas1.IdAlbum = Albuns.IdAlbum
+ GROUP BY Artista ;
+
+ --TOP 1 SERVE PARA PEGAR O PRIMEIRO DA LISTA OU SEJA O SUM SOMA TODO O TEMLPO DEPOIS E ORDENADO DE FORMA DO MAIOR PARA O MENOR E PEGO O MAIOR OU SEJA O TOP 1
+
+SELECT TOP 1 Albuns.Nome, SUM(Musicas1.DuracaoSegundos) AS DuracaoTotal
+FROM Musicas1 
+INNER JOIN Albuns  ON Musicas1.IdAlbum = Albuns.IdAlbum
+GROUP BY Albuns.Nome
+ORDER BY DuracaoTotal DESC;
+
+
+SELECT *
+FROM Musicas1
+WHERE DuracaoSegundos >= 300;
+
+
+
+
+CREATE TABLE Viagens1  (
+IdViagem INT IDENTITY (1,1),
+IdMotorista INT,
+Origem VARCHAR (255),
+Destino VARCHAR (255),
+DataViagem DATETIME2,
+DistanciaKm INT
+)
+
+CREATE TABLE Motoristas1 (
+IdMotorista INT IDENTITY (1,1),
+Nome VARCHAR (255),
+CNH VARCHAR (20)
+);
+
+
+
+
+INSERT INTO Motoristas1 (Nome, CNH) VALUES
+('Carlos Silva','12345678901'),
+('Mariana Souza','23456789012'),
+('João Pereira','34567890123'),
+('Fernanda Costa','45678901234'),
+('Lucas Oliveira','56789012345'),
+('Ana Martins','67890123456');
+
+INSERT INTO Viagens1 (IdMotorista, Origem, Destino, DataViagem, DistanciaKm) VALUES
+(1,'Porto Alegre','Caxias do Sul','2024-01-10',120),
+(1,'Caxias do Sul','Florianópolis','2024-02-15',480),
+(2,'São Paulo','Rio de Janeiro','2024-03-20',430),
+(2,'Rio de Janeiro','Belo Horizonte','2024-04-10',440),
+(3,'Curitiba','São Paulo','2024-05-05',410),
+(3,'São Paulo','Brasília','2024-06-01',1015),
+(4,'Salvador','Recife','2024-07-12',800),
+(5,'Fortaleza','Natal','2024-08-08',537);
+
+SELECT *
+FROM Viagens1
+
+SELECT Motoristas1.Nome, Viagens1.Origem, Viagens1.Destino, Viagens1.DataViagem, Viagens1.DistanciaKm
+FROM Motoristas1 
+INNER JOIN Viagens1  ON Motoristas1.IdMotorista = Viagens1.IdMotorista
+WHERE Motoristas1.Nome = 'Carlos Silva';
+
+
+SELECT  Motoristas1.Nome, SUM(Viagens1.DistanciaKm) AS DistanciaTotal
+FROM Motoristas1 
+INNER JOIN Viagens1  ON Motoristas1.IdMotorista = Viagens1.IdMotorista
+GROUP BY Motoristas1.Nome
+ORDER BY DistanciaTotal DESC;
+
+
+SELECT  Motoristas1.Nome , Viagens1.Origem, Viagens1.Destino, Viagens1.DataViagem, Viagens1.DistanciaKm
+FROM Motoristas1 
+INNER JOIN Viagens1  ON Motoristas1.IdMotorista = Viagens1.IdMotorista
+WHERE Viagens1.DistanciaKm >=  500 ;
+
+SELECT Motoristas1.Nome
+FROM Motoristas1 
+LEFT JOIN Viagens1  ON Motoristas1.IdMotorista = Viagens1.IdMotorista
+WHERE Viagens1.IdMotorista IS NULL;
